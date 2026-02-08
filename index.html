@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMPULSE™ | حلول بزنس تصنع الصدمة</title>  <!-- Fonts -->  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">  <!-- Icons -->  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />  <style>
+    :root{
+      --bg:#050505;
+      --primary:#00f5ff;
+      --secondary:#7cff00;
+      --accent:#ff0077;
+      --text:#f5f5f5;
+      --glass: rgba(255,255,255,0.08);
+    }
+
+    *{box-sizing:border-box; margin:0; padding:0; font-family:'Cairo', sans-serif;}
+
+    body{
+      background: radial-gradient(circle at top, #0b0b0b, #000);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    /* ====== BACKGROUND FX ====== */
+    .noise{
+      position:fixed;
+      inset:0;
+      background:url('https://grainy-gradients.vercel.app/noise.svg');
+      opacity:.04;
+      pointer-events:none;
+      z-index:999;
+    }
+
+    canvas#stars{
+      position:fixed;
+      inset:0;
+      z-index:-1;
+    }
+
+    /* ====== NAV ====== */
+    nav{
+      position:fixed;
+      top:0; left:0; right:0;
+      backdrop-filter: blur(14px);
+      background:linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.2));
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 8%;
+      z-index:100;
+    }
+
+    nav .logo{
+      font-weight:900;
+      letter-spacing:2px;
+      font-size:26px;
+      color:var(--primary);
+    }
+
+    nav ul{display:flex; gap:30px; list-style:none;}
+    nav ul li a{color:#fff; text-decoration:none; font-weight:700; opacity:.85}
+    nav ul li a:hover{color:var(--primary)}
+
+    /* ====== HERO ====== */
+    header{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      padding:0 8%;
+      position:relative;
+    }
+
+    .hero{
+      max-width:750px;
+    }
+
+    .hero h1{
+      font-size:68px;
+      line-height:1.1;
+      margin-bottom:20px;
+      background:linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+    }
+
+    .hero p{
+      font-size:20px;
+      opacity:.9;
+      margin-bottom:35px;
+    }
+
+    .cta{
+      display:flex;
+      gap:20px;
+    }
+
+    .btn{
+      padding:16px 36px;
+      border-radius:40px;
+      font-weight:900;
+      border:none;
+      cursor:pointer;
+      transition:.3s;
+    }
+
+    .btn.primary{
+      background:linear-gradient(90deg,var(--primary),var(--secondary));
+      color:#000;
+      box-shadow:0 0 40px rgba(0,245,255,.5);
+    }
+
+    .btn.secondary{
+      background:transparent;
+      color:#fff;
+      border:2px solid var(--primary);
+    }
+
+    .btn:hover{transform:scale(1.05)}
+
+    /* ====== SECTIONS ====== */
+    section{
+      padding:120px 8%;
+    }
+
+    .section-title{
+      font-size:42px;
+      margin-bottom:20px;
+    }
+
+    .section-sub{
+      opacity:.7;
+      margin-bottom:60px;
+    }
+
+    /* ====== SERVICES ====== */
+    .services{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:var(--glass);
+      backdrop-filter: blur(16px);
+      border-radius:24px;
+      padding:40px 30px;
+      position:relative;
+      overflow:hidden;
+      transition:.4s;
+    }
+
+    .card:before{
+      content:'';
+      position:absolute;
+      inset:-1px;
+      background:linear-gradient(120deg,transparent,rgba(255,255,255,.3),transparent);
+      opacity:0;
+      transition:.4s;
+    }
+
+    .card:hover{transform:translateY(-10px) scale(1.02)}
+    .card:hover:before{opacity:1}
+
+    .card i{
+      font-size:38px;
+      color:var(--primary);
+      margin-bottom:20px;
+    }
+
+    .card h3{margin-bottom:12px}
+
+    /* ====== ORDERS ====== */
+    .orders{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+    }
+
+    .orders form{
+      background:var(--glass);
+      padding:40px;
+      border-radius:30px;
+    }
+
+    .orders input, .orders textarea{
+      width:100%;
+      padding:14px;
+      margin-bottom:16px;
+      border-radius:12px;
+      border:none;
+      background:#000;
+      color:#fff;
+    }
+
+    /* ====== CHAT ====== */
+    .chat-box{
+      background:linear-gradient(180deg,#0b0b0b,#000);
+      border-radius:30px;
+      padding:30px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+    }
+
+    .chat-messages{
+      height:280px;
+      overflow-y:auto;
+      font-size:14px;
+      opacity:.85;
+    }
+
+    .whatsapp{
+      margin-top:20px;
+      background:#25D366;
+      color:#000;
+      padding:18px;
+      border-radius:50px;
+      font-weight:900;
+      text-align:center;
+      text-decoration:none;
+      display:block;
+      box-shadow:0 0 40px rgba(37,211,102,.6);
+    }
+
+    /* ====== FOOTER ====== */
+    footer{
+      padding:60px 8%;
+      text-align:center;
+      opacity:.6;
+    }
+
+    /* ====== MUSIC CONTROL ====== */
+    .music{
+      position:fixed;
+      bottom:30px; left:30px;
+      background:var(--glass);
+      backdrop-filter: blur(12px);
+      padding:14px 20px;
+      border-radius:50px;
+      cursor:pointer;
+      z-index:100;
+    }
+
+  </style></head>
+<body><canvas id="stars"></canvas>
+
+<div class="noise"></div><nav>
+  <div class="logo">IMPULSE™</div>
+  <ul>
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#orders">الطلبات</a></li>
+    <li><a href="#contact">التواصل</a></li>
+  </ul>
+</nav><header>
+  <div class="hero">
+    <h1>نصنع بزنس<br>يُرعب المنافسين</h1>
+    <p>تصميم، تسويق، أنظمة ذكية، وتجربة رقمية تخلي عميلك يقول: واو.</p>
+    <div class="cta">
+      <button class="btn primary" onclick="document.getElementById('orders').scrollIntoView({behavior:'smooth'})">ابدأ مشروعك الآن</button>
+      <button class="btn secondary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">شوف الخدمات</button>
+    </div>
+  </div>
+</header><section id="services">
+  <h2 class="section-title">خدماتنا</h2>
+  <p class="section-sub">حلول بزنس كاملة من الصفر للقمة</p>  <div class="services">
+    <div class="card"><i class="fa-solid fa-gem"></i><h3>هوية فاخرة</h3><p>براند يفرض نفسه.</p></div>
+    <div class="card"><i class="fa-solid fa-chart-line"></i><h3>تسويق ذكي</h3><p>إعلانات تحقق طلبات حقيقية.</p></div>
+    <div class="card"><i class="fa-solid fa-code"></i><h3>أنظمة ومواقع</h3><p>مواقع تبيع بدل ما تعرض.</p></div>
+    <div class="card"><i class="fa-solid fa-brain"></i><h3>استشارات بزنس</h3><p>قرارات مبنية على أرقام.</p></div>
+  </div>
+</section><section id="orders">
+  <h2 class="section-title">اطلب خدمتك</h2>
+  <p class="section-sub">املأ النموذج وخلي فريقنا يتواصل معك</p>  <div class="orders">
+    <form id="orderForm">
+      <input type="text" placeholder="اسمك" />
+      <input type="email" placeholder="إيميلك" />
+      <input type="text" placeholder="نوع الخدمة" />
+      <textarea rows="5" placeholder="تفاصيل مشروعك"></textarea>
+      <button class="btn primary" type="submit">إرسال الطلب</button>
+    </form><div class="chat-box" id="contact">
+  <div class="chat-messages">
+    <p><strong>IMPULSE:</strong> أهلًا! كيف نقدر نخدمك؟</p>
+    <p><strong>العميل:</strong> أبغى مشروع يفجر السوق 🔥</p>
+  </div>
+  <a class="whatsapp" target="_blank" href="https://wa.me/201145914852">
+    <i class="fa-brands fa-whatsapp"></i> شات ويز تيجي – واتساب مباشر
+  </a>
+</div>
+
+  </div>
+</section><footer>
+  © 2026 IMPULSE™ – كل الحقوق محفوظة
+</footer><div class="music" id="musicBtn"><i class="fa-solid fa-music"></i></div>
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/audio/2023/03/02/audio_7f3c0f3b1d.mp3" type="audio/mpeg">
+</audio><script>
+  /* ====== STARS BACKGROUND ====== */
+  const canvas = document.getElementById('stars');
+  const ctx = canvas.getContext('2d');
+  let w,h,stars=[];
+
+  function resize(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight}
+  window.addEventListener('resize',resize);resize();
+
+  for(let i=0;i<220;i++){
+    stars.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.6})
+  }
+
+  function animate(){
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle='#00f5ff';
+    stars.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();s.y+=0.25;if(s.y>h)s.y=0});
+    requestAnimationFrame(animate)
+  }
+  animate();
+
+  /* ====== MUSIC ====== */
+  const bgm=document.getElementById('bgm');
+  const btn=document.getElementById('musicBtn');
+  let playing=false;
+  btn.onclick=()=>{
+    if(!playing){ bgm.volume=0.6; bgm.play(); btn.innerHTML='<i class="fa-solid fa-pause"></i>'; }
+    else{ bgm.pause(); btn.innerHTML='<i class="fa-solid fa-music"></i>'; }
+    playing=!playing;
+  }
+
+  /* ====== ORDER FORM → WHATSAPP ====== */
+  document.getElementById('orderForm').addEventListener('submit',function(e){
+    e.preventDefault();
+
+    const name = this.querySelector('input[placeholder="اسمك"]').value;
+    const email = this.querySelector('input[placeholder="إيميلك"]').value;
+    const service = this.querySelector('input[placeholder="نوع الخدمة"]').value;
+    const details = this.querySelector('textarea').value;
+
+    const message = `طلب جديد من الموقع 🚀%0A%0Aالاسم: ${name}%0Aالبريد: ${email}%0Aالخدمة: ${service}%0Aالتفاصيل: ${details}`;
+
+    window.open(`https://wa.me/201145914852?text=${message}`,'_blank');
+  });
+</script></body>
+  </html>
